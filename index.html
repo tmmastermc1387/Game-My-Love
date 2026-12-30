@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff1f6">
+<title>Pinky Land | دنیای دونفره‌ی ما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--ink:#71394f;--muted:#9c7182;--pink:#e88eae;--pale:#fff1f6;--line:#f3d4e0;--white:#fffdfd;--shadow:0 20px 60px #9f55701a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff9fc;color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:21px;display:flex;align-items:center;gap:10px}.brand i{font-style:normal;background:#ffe0eb;border-radius:14px;padding:8px 11px}.top-link{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+.hero{min-height:570px;border-radius:36px;background:radial-gradient(circle at 20% 20%,#fff 0 2%,transparent 2.5%),radial-gradient(circle at 85% 25%,#fff8 0 3%,transparent 3.5%),linear-gradient(135deg,#fbd9e6,#f6b6ce 55%,#f8dce8);display:grid;place-items:center;text-align:center;padding:65px 22px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#fff7;font-size:190px;transform:rotate(-18deg)}.hero:before{top:-45px;right:5%}.hero:after{bottom:-85px;left:4%;font-size:260px}
+.hero-inner{position:relative;z-index:1;max-width:700px}.eyebrow{display:inline-block;background:#fff9;padding:9px 16px;border:1px solid #fff;border-radius:30px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.15;letter-spacing:-3px;margin:22px 0 12px;font-weight:900}.hero h1 span{color:#c94f80}.hero p{font-size:15px;line-height:2;color:#78455c;max-width:530px;margin:0 auto 25px}.primary,.secondary{padding:13px 22px;border-radius:15px;font-weight:800;font-size:13px;transition:.2s}.primary{background:var(--ink);color:white;box-shadow:0 10px 24px #71394f25}.primary:hover{transform:translateY(-2px);background:#8c4a66}.secondary{background:#fff0f6;color:var(--ink);border:1px solid var(--line)}
+.float{position:absolute;animation:float 5s ease-in-out infinite;font-size:32px}.f1{top:17%;left:13%}.f2{right:12%;bottom:18%;animation-delay:-2s}.f3{right:25%;top:12%;animation-delay:-3s}@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
+.section{padding:95px 0}.center{text-align:center}.kicker{color:#d16e95;font-size:11px;font-weight:900;letter-spacing:2px}.section h2{font-size:clamp(28px,5vw,46px);margin:12px 0;font-weight:900;letter-spacing:-1px}.sub{color:var(--muted);font-size:14px;line-height:2;max-width:560px;margin:0 auto}
+.game-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}.game-card{padding:24px;border:1px solid var(--line);border-radius:24px;text-align:right;background:white;box-shadow:0 10px 35px #9f55700a}.game-card .emoji{font-size:30px}.game-card h3{margin:13px 0 5px;font-size:17px}.game-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.room{background:white;border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;margin-top:38px}.room-head{padding:25px 30px;background:linear-gradient(110deg,#fff1f6,#fffafd);display:flex;justify-content:space-between;align-items:center;gap:15px}.room-head h3{margin:0;font-size:20px}.status{font-size:11px;background:#fff;padding:8px 12px;border-radius:30px;color:#a06e82;border:1px solid var(--line)}.status.online{color:#3f9568}.room-body{padding:30px}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.setup-box{padding:24px;background:#fffafd;border:1px solid var(--line);border-radius:22px}.setup-box h4{margin:0 0 8px;font-size:17px}.setup-box p{font-size:12px;color:var(--muted);line-height:1.9;margin:0 0 17px}.field{width:100%;border:1px solid var(--line);background:white;padding:13px 14px;border-radius:13px;outline:none;color:var(--ink);font-size:13px}.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e88eae20}.setup-box .primary,.setup-box .secondary{width:100%;margin-top:10px}.room-code{font-size:23px;font-weight:900;letter-spacing:5px;text-align:center;background:white;border:1px dashed #e7a5bd;padding:13px;border-radius:14px;margin:12px 0}
+.hidden{display:none!important}.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px}.play-main{min-width:0}.players{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}.player{padding:12px 16px;border-radius:15px;background:#fff1f6;font-size:12px;font-weight:800;min-width:110px;text-align:center}.vs{color:#d7789c;font-size:12px;font-weight:900}.game-panel{background:#fffafd;border:1px solid var(--line);border-radius:22px;padding:25px;text-align:center;min-height:310px}.game-panel h3{font-size:22px;margin:0 0 8px}.game-panel>p{font-size:12px;color:var(--muted);line-height:1.9}.board{display:grid;grid-template-columns:repeat(3,76px);gap:8px;justify-content:center;margin:22px auto}.cell{height:76px;border-radius:16px;background:#ffe8f0;color:#c65e87;font-size:30px;font-weight:900}.cell:disabled{cursor:default}.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}.choice{width:100px;height:95px;border-radius:18px;background:white;border:1px solid var(--line);font-size:30px}.choice small{display:block;font-size:11px;color:var(--ink);font-weight:700}.memory{display:grid;grid-template-columns:repeat(4,62px);gap:8px;justify-content:center;margin:20px}.memory button{height:62px;border-radius:13px;background:#f8dce7;font-size:22px;color:var(--ink)}.memory button.open{background:white;border:1px solid var(--line)}.chat{border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;min-height:310px}.chat h4{margin:0 0 10px}.messages{flex:1;max-height:230px;overflow:auto}.msg{font-size:11px;line-height:1.8;background:#fff1f6;padding:8px 10px;border-radius:11px;margin:7px 0;overflow-wrap:anywhere}.msg b{color:#bd5d82}.chat-form{display:flex;gap:6px;margin-top:10px}.chat-form input{min-width:0;flex:1;font-size:11px}.chat-form button{background:var(--ink);color:white;border-radius:11px;padding:0 13px;font-size:11px}.hint{font-size:11px;color:var(--muted);line-height:1.9}.prompt{max-width:520px;margin:22px auto;padding:24px;border-radius:18px;background:#ffedf4;font-size:17px;font-weight:800;line-height:2}.foot{text-align:center;padding:55px 20px 35px;color:#a57b8d;font-size:11px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:30px;font-size:12px;z-index:10;box-shadow:var(--shadow)}
+@media(max-width:800px){.game-cards{grid-template-columns:1fr 1fr}.setup-grid{grid-template-columns:1fr}.play-layout{grid-template-columns:1fr}.chat{min-height:210px}.room-body{padding:17px}.room-head{padding:19px}.hero{min-height:510px}}
+@media(max-width:480px){.game-cards{grid-template-columns:1fr}.board{grid-template-columns:repeat(3,68px)}.cell{height:68px}.memory{grid-template-columns:repeat(4,54px)}.memory button{height:54px}.players{gap:7px}.player{min-width:90px;padding:10px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><i>🎀</i> Pinky Land</div><a class="top-link" href="#room">بریم بازی؟ ↓</a></header>
+<section class="hero">
+ <span class="float f1">💗</span><span class="float f2">✨</span><span class="float f3">🧸</span>
+ <div class="hero-inner"><span class="eyebrow">یک دنیای کوچولو، فقط برای دوتاتون</span><h1>به دنیای <span>صورتی</span><br>خودمون خوش اومدی</h1><p>اینجا قرار نیست برنده‌ی همیشگی داشته باشیم؛ فقط قراره از راه دور کنار هم بخندیم، بازی کنیم و خاطره بسازیم.</p><a class="primary" href="#room" style="display:inline-block;text-decoration:none">ساختن اتاق دونفره ♡</a></div>
+</section>
+<section class="section center"><span class="kicker">OUR LITTLE PLAYGROUND</span><h2>امروز چی بازی کنیم؟</h2><p class="sub">از دوز و سنگ‌کاغذقیچی تا بازی حافظه و سؤال‌های بامزه؛ انتخاب با شماست.</p>
+<div class="game-cards">
+ <article class="game-card"><div class="emoji">⭕</div><h3>دوز دونفره</h3><p>نوبتی بازی کنید و ببینید کی زودتر سه‌تا رو ردیف می‌کنه.</p></article>
+ <article class="game-card"><div class="emoji">✊</div><h3>سنگ، کاغذ، قیچی</h3><p>هم‌زمان انتخاب کنید؛ نتیجه رو با هم ببینید.</p></article>
+ <article class="game-card"><div class="emoji">🧠</div><h3>حافظه‌ی قلبی</h3><p>کارت‌های شبیه هم رو پیدا کنید و امتیاز جمع کنید.</p></article>
+ <article class="game-card"><div class="emoji">💌</div><h3>سؤال‌های دونفره</h3><p>سؤال‌های شیرین و خنده‌دار برای شناخت بیشتر همدیگه.</p></article>
+ <article class="game-card"><div class="emoji">🎲</div><h3>چالش کوچولو</h3><p>یک چالش بامزه بردارید و نوبتی انجامش بدید.</p></article>
+ <article class="game-card"><div class="emoji">💬</div><h3>چت اتاق</h3><p>هم‌زمان با بازی، توی اتاق خودتون پیام بدید.</p></article>
+</div></section>
+<section id="room" class="section" style="padding-top:10px">
+<div class="center"><span class="kicker">TWO HEARTS, ONE ROOM</span><h2>اتاق دونفره‌تون رو بسازید</h2><p class="sub">یکی اتاق رو می‌سازه و کدش رو برای نفر دوم می‌فرسته. هر دو با گوشی یا کامپیوتر خودتون وارد بشید.</p></div>
+<div class="room">
+ <div class="room-head"><h3>🎀 اتاق بازی</h3><span id="status" class="status">هنوز وصل نشدید</span></div>
+ <div class="room-body">
+  <div id="setup" class="setup-grid">
+   <div class="setup-box"><h4>🌸 ساخت اتاق جدید</h4><p>اسمت رو بنویس، اتاق رو بساز و کدش رو برای نفر دوم بفرست.</p><input id="hostName" class="field" maxlength="18" placeholder="اسم تو..." value="بازیکن اول"><button id="create" class="primary">ساخت اتاق من ♡</button><div id="hostCodeBox" class="hidden"><div class="hint" style="margin-top:15px;text-align:center">کد اتاق شما</div><div id="hostCode" class="room-code"></div><button id="copy" class="secondary">کپی کد دعوت</button></div></div>
+   <div class="setup-box"><h4>💌 ورود به اتاق دوستت</h4><p>کدی که برات فرستاده رو وارد کن تا به هم وصل بشید.</p><input id="guestName" class="field" maxlength="18" placeholder="اسم تو..." value="بازیکن دوم"><input id="joinCode" class="field" maxlength="6" placeholder="کد شش‌رقمی اتاق" style="margin-top:10px;text-transform:uppercase;letter-spacing:4px;text-align:center"><button id="join" class="primary">ورود به اتاق ♡</button></div>
+  </div>
+  <div id="gameRoom" class="hidden">
+   <div class="players"><div class="player" id="meName">تو 🌷</div><span class="vs">♡ VS ♡</span><div class="player" id="otherName">در انتظار...</div></div>
+   <div class="play-layout"><div class="play-main"><div class="game-panel" id="gamePanel"><h3>به اتاقتون خوش اومدید!</h3><p>وقتی هر دو نفر وصل شدید، یکی از بازی‌ها رو انتخاب کنید.</p></div><div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:13px"><button class="secondary" id="questionBtn">سؤال بعدی 💌</button><button class="secondary" id="challengeBtn">چالش کوچولو 🎲</button><button class="secondary" id="leaveBtn">خروج از اتاق</button></div></div>
+   <aside class="chat"><h4>💬 گپ دونفره</h4><div class="messages" id="messages"><p class="hint">پیام‌هاتون اینجا دیده می‌شه.</p></div><form class="chat-form" id="chatForm"><input class="field" id="chatInput" maxlength="240" placeholder="یه چیزی بنویس..."><button>ارسال</button></form></aside></div>
+  </div>
+ </div>
+</div>
+<p class="hint center" style="margin-top:15px">برای بازی آنلاین، هر دو نفر باید اینترنت داشته باشید. اتصال مستقیم بین دو مرورگر برقرار می‌شود.</p>
+</section>
+</div>
+<footer class="foot">ساخته شده با کلی قلب صورتی ♡ · Pinky Land</footer>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+let peer=null, conn=null, role='', myName='', roomCode='', game='tictactoe', state={}, myId='';
+const questions=['اولین چیزی که باعث شد از من خوشت بیاد چی بود؟','اگه الان کنار هم بودیم دوست داشتی چیکار کنیم؟','کدوم خاطره‌مون بیشتر لبخندت میاره؟','یه اسم بامزه که دوست داری صدام کنی چیه؟','اگه قرار بود یه روز کامل با هم بگذرونیم، کجا می‌رفتیم؟','چه آهنگی تو رو یاد من می‌اندازه؟','کدوم اخلاق من بیشتر می‌خندونتت؟'];
+const challenges=['برای طرف مقابلت یک تعریف واقعی بگو.','با سه تا ایموجی حال الانت رو توصیف کن.','یک خاطره‌ی بامزه تعریف کن.','یک لقب خنده‌دار برای هم انتخاب کنید.','هر کدوم یک آرزوی کوچولو برای دونفره‌تون بگید.'];
+function toast(s){let t=document.createElement('div');t.className='toast';t.textContent=s;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function status(s,on=false){$('status').textContent=s;$('status').classList.toggle('online',on)}
+function send(obj){if(conn&&conn.open)conn.send(obj)}
+function showRoom(){ $('setup').classList.add('hidden');$('gameRoom').classList.remove('hidden');$('meName').textContent=myName+' 🌷'; }
+function addMsg(name,msg){let p=document.createElement('p');p.className='msg';let b=document.createElement('b');b.textContent=name+': ';p.append(b,document.createTextNode(msg));$('messages').append(p);$('messages').scrollTop=$('messages').scrollHeight}
+function connected(){status('هر دوتون آنلاینید 💗',true);$('otherName').textContent=state.otherName||'دوستت 🌸';toast('اتاق دونفره آماده‌ست!')}
+function sendState(){send({type:'state',state,hostName:myName})}
+function receive(data){
+ if(!data||typeof data!=='object')return;
+ if(data.type==='hello'&&role==='host'){state.otherName=String(data.name||'دوستت').slice(0,18);send({type:'welcome',hostName:myName,state});connected();return}
+ if(data.type==='welcome'&&role==='guest'){state=data.state||{};$('otherName').textContent=String(data.hostName||'دوستت')+' 🌸';connected();render();return}
+ if(data.type==='state'&&role==='guest'){state=data.state||{};$('otherName').textContent=String(data.hostName||'دوستت')+' 🌸';render();return}
+ if(data.type==='action'&&role==='host'){applyAction(data.action);return}
+ if(data.type==='chat'){addMsg(String(data.name||'دوستت').slice(0,18),String(data.text||'').slice(0,240));return}
+ if(data.type==='notice'){toast(data.text||'');}
+}
+function bindConnection(c){conn=c;c.on('open',()=>{if(role==='guest')send({type:'hello',name:myName});else connected()});c.on('data',receive);c.on('close',()=>status('اتصال قطع شد'));c.on('error',()=>status('مشکل در اتصال'))}
+$('create').onclick=()=>{
+ if(!window.Peer){toast('ارتباط آنلاین بارگذاری نشد؛ صفحه رو دوباره باز کن.');return}
+ myName=$('hostName').value.trim()||'بازیکن اول';role='host';roomCode=Math.random().toString(36).slice(2,8).toUpperCase();
+ status('در حال ساخت اتاق...');
+ peer=new Peer('pinky-'+roomCode.toLowerCase());
+ peer.on('open',()=>{$('hostCode').textContent=roomCode;$('hostCodeBox').classList.remove('hidden');$('joinCode').value=roomCode;showRoom();status('منتظر نفر دوم...');});
+ peer.on('connection',c=>{if(conn&&conn.open){c.close();return}bindConnection(c)});
+ peer.on('error',e=>{status('ساخت اتاق ناموفق بود');toast(e.type==='unavailable-id'?'این کد قبلاً استفاده شده؛ دوباره امتحان کن.':'اتصال برقرار نشد؛ دوباره تلاش کن.')});
+};
+$('join').onclick=()=>{
+ if(!window.Peer){toast('ارتباط آنلاین بارگذاری نشد؛ صفحه رو دوباره باز کن.');return}
+ myName=$('guestName').value.trim()||'بازیکن دوم';roomCode=$('joinCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(roomCode.length!==6){toast('کد اتاق باید شش حرف یا عدد باشه.');return}
+ role='guest';status('در حال اتصال...');
+ peer=new Peer();
+ peer.on('open',()=>{conn=peer.connect('pinky-'+roomCode.toLowerCase(),{reliable:true});bindConnection(conn);showRoom()});
+ peer.on('error',()=>{status('اتصال برقرار نشد');toast('کد رو بررسی کن و مطمئن شو میزبان هنوز توی اتاقه.')});
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast('کد اتاق کپی شد!')}catch{toast('کد رو دستی کپی کن: '+roomCode)}};
+function action(a){if(role==='host')applyAction(a);else send({type:'action',action:a})}
+function applyAction(a){
+ if(a.kind==='start'){game=a.game;state={...state,game,board:Array(9).fill(''),turn:'X',winner:'',choices:{},deck:[],flipped:[],matched:[],scores:{}};if(game==='memory')state.deck=[0,0,1,1,2,2,3,3].sort(()=>Math.random()-.5);if(game==='rps')state.choices={};}
+ if(a.kind==='move'&&game==='tictactoe'&&state.board[a.i]===''&&!state.winner){state.board[a.i]=a.mark;state.turn=a.mark==='X'?'O':'X';state.winner=winner(state.board);if(!state.winner&&!state.board.includes(''))state.winner='draw'}
+ if(a.kind==='rps'&&game==='rps'){state.choices=state.choices||{};state.choices[a.player]=a.value;if(Object.keys(state.choices).length===2)state.rpsDone=true}
+ if(a.kind==='flip'&&game==='memory'){if(state.flipped.length<2&&!state.flipped.includes(a.i)&&!state.matched.includes(a.i)){state.flipped.push(a.i);if(state.flipped.length===2){let [x,y]=state.flipped;if(state.deck[x]===state.deck[y]){state.matched.push(x,y);state.scores[a.player]=(state.scores[a.player]||0)+1;state.flipped=[]}else{state.pendingMismatch=true}}}}
+ if(a.kind==='clearMismatch'&&state.pendingMismatch){state.flipped=[];state.pendingMismatch=false}
+ if(a.kind==='reset'){state={...state,board:Array(9).fill(''),turn:'X',winner:'',choices:{},rpsDone:false,deck:[0,0,1,1,2,2,3,3].sort(()=>Math.random()-.5),flipped:[],matched:[],scores:{},pendingMismatch:false}}
+ sendState();render();
+}
+function winner(b){for(let [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return ''}
+function chooseGame(g){action({kind:'start',game:g})}
+function render(){
+ if(!state.game){$('gamePanel').innerHTML='<h3>به اتاقتون خوش اومدید! 💗</h3><p>یکی از بازی‌ها رو انتخاب کنید.</p>'+gameButtons();return}
+ game=state.game;
+ let panel=$('gamePanel');
+ if(game==='tictactoe'){let b=state.board||Array(9).fill('');let result=state.winner?(state.winner==='draw'?'مساوی شدید! دوباره؟':(state.winner==='X'?'بازیکن اول':'بازیکن دوم')+' برنده شد! 🎉'):'نوبت '+(state.turn==='X'?'بازیکن اول':'بازیکن دوم');panel.innerHTML='<h3>دوز دونفره ⭕</h3><p>'+result+'</p><div class="board">'+b.map((v,i)=>'<button class="cell" data-i="'+i+'" '+(v||state.winner?'disabled':'')+'>'+v+'</button>').join('')+'</div><button class="secondary" id="resetGame">بازی دوباره</button>';panel.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(role==='host')action({kind:'move',i,mark:state.turn});else send({type:'action',action:{kind:'move',i,mark:state.turn}})});$('resetGame').onclick=()=>action({kind:'reset'});}
+ if(game==='rps'){let ch=state.choices||{};let mine=ch[role];let count=Object.keys(ch).length;let text=count===2?'هر دو انتخاب کردید!':mine?'انتخابت ثبت شد؛ منتظر دوستت باش.':'یکی رو انتخاب کن:';panel.innerHTML='<h3>سنگ، کاغذ، قیچی ✊</h3><p>'+text+'</p><div class="choices">'+[['rock','✊','سنگ'],['paper','✋','کاغذ'],['scissors','✌️','قیچی']].map(([v,e,l])=>'<button class="choice" data-v="'+v+'" '+(mine?'disabled':'')+'>'+e+'<small>'+l+'</small></button>').join('')+'</div>'+(count===2?'<button class="secondary" id="resetGame">دوباره بازی کنیم</button>':'');panel.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>action({kind:'rps',player:role,value:btn.dataset.v}));if(count===2){let vals=Object.values(ch);let win=vals[0]===vals[1]?'مساوی!':((vals[0]==='rock'&&vals[1]==='scissors')||(vals[0]==='paper'&&vals[1]==='rock')||(vals[0]==='scissors'&&vals[1]==='paper'))?'بازیکن اول برد!':'بازیکن دوم برد!';panel.querySelector('p').textContent=win;$('resetGame').onclick=()=>action({kind:'reset'})}}
+ if(game==='memory'){let f=state.flipped||[],m=state.matched||[],icons=['♡','🎀','🐰','⭐'];panel.innerHTML='<h3>حافظه‌ی قلبی 🧠</h3><p>جفت کارت‌ها رو پیدا کنید. امتیازها: '+(Object.values(state.scores||{}).join(' - ')||'۰')+'</p><div class="memory">'+state.deck.map((v,i)=>'<button class="'+(f.includes(i)||m.includes(i)?'open':'')+'" data-i="'+i+'">'+(f.includes(i)||m.includes(i)?icons[v]:'?')+'</button>').join('')+'</div>'+(m.length===8?'<p>همه‌ی جفت‌ها پیدا شدن! آفرین 💗</p>':'')+'<button class="secondary" id="resetGame">شروع دوباره</button>';panel.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>action({kind:'flip',i:+btn.dataset.i,player:role}));panel.querySelector('#resetGame').onclick=()=>action({kind:'reset'});if(state.pendingMismatch&&role==='host')setTimeout(()=>action({kind:'clearMismatch'}),900)}
+ if(game==='prompts'){let q=state.prompt||questions[0];panel.innerHTML='<h3>سؤال دونفره 💌</h3><div class="prompt">'+q+'</div><button class="primary" id="nextQ">سؤال بعدی</button>';panel.querySelector('#nextQ').onclick=()=>action({kind:'prompt',text:questions[Math.floor(Math.random()*questions.length)]})}
+}
+function gameButtons(){return '<div class="choices">'+[['tictactoe','⭕','دوز'],['rps','✊','سنگ‌کاغذقیچی'],['memory','🧠','حافظه'],['prompts','💌','سؤال دونفره']].map(([g,e,l])=>'<button class="choice" data-game="'+g+'">'+e+'<small>'+l+'</small></button>').join('')+'</div>'}
+$('gamePanel').addEventListener('click',e=>{let b=e.target.closest('[data-game]');if(b)chooseGame(b.dataset.game)});
+const oldApply=applyAction;
+applyAction=function(a){if(a.kind==='prompt'){state.prompt=a.text;sendState();render();return}oldApply(a)};
+$('questionBtn').onclick=()=>chooseGame('prompts');
+$('challengeBtn').onclick=()=>{let c=challenges[Math.floor(Math.random()*challenges.length)];if(role==='host'){state.prompt=c;state.game='prompts';sendState();render()}else send({type:'action',action:{kind:'prompt',text:c}})};
+$('chatForm').onsubmit=e=>{e.preventDefault();let text=$('chatInput').value.trim();if(!text)return;addMsg(myName,text);send({type:'chat',name:myName,text});$('chatInput').value=''};
+$('leaveBtn').onclick=()=>{try{conn&&conn.close();peer&&peer.destroy()}catch{};location.hash='';location.reload()};
+if(location.hash.length===7){$('joinCode').value=location.hash.slice(1).toUpperCase()}
+})();
+</script>
+</body></html>
